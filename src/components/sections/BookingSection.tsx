@@ -41,7 +41,7 @@ export function BookingSection() {
             </li>
             <li className="flex items-center gap-3">
               <MapPin className="h-5 w-5 shrink-0 text-white/70" aria-hidden="true" />
-              <span>{personal.location}, open to remote roles</span>
+              <span>{personal.location}. {personal.availability}.</span>
             </li>
           </ul>
         </div>

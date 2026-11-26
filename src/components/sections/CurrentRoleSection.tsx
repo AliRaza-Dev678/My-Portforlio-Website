@@ -3,9 +3,9 @@ import { portfolioData } from "@/data/portfolio";
 
 /** The current job, given its own band right under the hero. */
 export function CurrentRoleSection() {
-  const { personal, experience } = portfolioData;
+  const { personal } = portfolioData;
   const now = personal.current;
-  const job = experience[0];
+  const { signatureBpo, harleyStreetMedics } = now;
 
   return (
     <section id="now" aria-labelledby="now-title" className="border-b border-border bg-card">
@@ -23,26 +23,31 @@ export function CurrentRoleSection() {
           </h2>
           <p className="mt-3 text-lg text-muted-foreground">{now.focus}</p>
 
-          <ul className="mt-7 space-y-3 text-base">
-            <li className="flex items-center gap-3">
-              <Building2 className="h-5 w-5 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
-              <span className="font-semibold">{now.company}</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <MapPin className="h-5 w-5 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
-              {now.location}, {now.workplace.toLowerCase()}
-            </li>
-            <li className="flex items-center gap-3">
-              <CalendarDays className="h-5 w-5 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
-              {now.type}, {now.since} to present
-            </li>
+          <p className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+            <CalendarDays className="h-5 w-5 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
+            {now.since} to present
+          </p>
+          <ul className="mt-4 space-y-4">
+            {[signatureBpo, harleyStreetMedics].map((assignment) => (
+              <li key={assignment.company}>
+                <p className="flex items-center gap-3 font-semibold">
+                  <Building2 className="h-5 w-5 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
+                  {assignment.company}
+                </p>
+                <p className="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
+                  <MapPin className="h-5 w-5 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
+                  {assignment.location}
+                </p>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div className="lg:col-span-7">
-          <h3 className="text-sm font-semibold text-muted-foreground">What I do there</h3>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {job.bullets.map((b) => (
+          <h3 className="text-sm font-semibold text-muted-foreground">What I do</h3>
+          <p className="mt-4 leading-relaxed">I support both organizations in the same AI operations role.</p>
+          <ul className="mt-4 grid gap-3">
+            {signatureBpo.bullets.map((b) => (
               <li key={b} className="flex gap-3 rounded-xl border border-border bg-background p-4 leading-relaxed">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-[hsl(var(--link))]" aria-hidden="true" />
                 <span>{b}</span>

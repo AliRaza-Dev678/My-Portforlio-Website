@@ -21,7 +21,7 @@ export function HeroSection() {
             <p className="inline-flex max-w-full items-center gap-3 rounded-full border border-white/25 bg-white/10 py-1.5 pl-3 pr-4 text-sm">
               <span className="live-dot h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
               <span className="min-w-0">
-                Now: {personal.current.role} at {personal.current.company}, on-site in {personal.current.city}
+                {personal.current.role} supporting {personal.current.signatureBpo.company} and {personal.current.harleyStreetMedics.company}
               </span>
             </p>
 
@@ -35,8 +35,8 @@ export function HeroSection() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <BookCallButton section="hero" size="lg" variant="inverse" />
-              <Link href="/#now" className={cn(buttonVariants({ variant: "inverseOutline", size: "lg" }))}>
-                See my current role
+              <Link href="/#current-projects" className={cn(buttonVariants({ variant: "inverseOutline", size: "lg" }))}>
+                See what I’m building
               </Link>
             </div>
           </div>
@@ -59,11 +59,12 @@ export function HeroSection() {
               />
               <div className="min-w-0">
                 <p className="wide font-bold leading-tight">{personal.name}</p>
-                <p className="mt-0.5 text-sm text-white/85">{personal.current.role}, {personal.current.company}</p>
+                <p className="mt-0.5 text-sm text-white/85">{personal.title}</p>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-white/70">
                   <MapPin className="h-3 w-3" aria-hidden="true" />
-                  {personal.current.city}, Pakistan, open to remote roles
+                  {personal.location}
                 </p>
+                <p className="mt-1 text-xs text-white/70">{personal.availability}</p>
               </div>
             </aside>
           </div>

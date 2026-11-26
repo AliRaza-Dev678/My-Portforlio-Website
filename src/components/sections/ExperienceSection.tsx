@@ -44,10 +44,10 @@ export function ExperienceSection() {
               </h3>
               <p className="mt-1 text-lg">
                 {job.company}
-                {job.focus !== job.type && job.focus !== "Internship" && (
+                {job.focus && job.focus !== job.type && (
                   <span className="text-muted-foreground">, {job.focus}</span>
                 )}
-                <span className="text-muted-foreground">, {job.type}</span>
+                {job.type && <span className="text-muted-foreground">, {job.type}</span>}
               </p>
               <ul className="mt-4 space-y-2.5">
                 {job.bullets.map((b) => (

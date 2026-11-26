@@ -1,12 +1,12 @@
 // Single source of truth for the site and for RazaMind's knowledge base.
-// Facts mirror public/CV_Ali_Raza.pdf; roles and dates in `experience` follow LinkedIn.
+// Content comes from the CV, LinkedIn, and linked project documentation.
 
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ali-raza-engineer.vercel.app",
   calendlyUrl: "https://calendly.com/aliraza-ai-dev3/30min",
   cvPath: "/CV_Ali_Raza.pdf",
   description:
-    "Ali Raza is a Full-Stack AI Engineer who turns AI prototypes into complete, usable software: full-stack apps, voice agents, RAG systems, and automation pipelines with n8n, Make.com, and GoHighLevel.",
+    "Ali Raza is a Full-Stack AI Engineer building LLM agents, RAG systems, voice AI, and CRM automation with Python, FastAPI, LangGraph, LiveKit, n8n, and GoHighLevel.",
 };
 
 export type ProjectLink = {
@@ -20,6 +20,7 @@ export type CaseStudy = {
   title: string;
   shortTitle: string;
   summary: string;
+  association?: string;
   problem: string;
   built: string[];
   stack: string[];
@@ -33,7 +34,44 @@ export type CaseStudy = {
   highlights?: { items: string[]; caption: string };
 };
 
+type Experience = {
+  role: string;
+  focus?: string;
+  company: string;
+  type?: string;
+  period: string;
+  location: string;
+  current: boolean;
+  bullets: string[];
+  stack: string[];
+};
+
 const GH = "https://github.com/AliRaza-Dev678";
+
+const aiOperations = {
+  role: "AI Operations Specialist",
+  focus: "Automation & AI Workflow Development",
+  since: "Oct 2026",
+  signatureBpo: {
+    company: "Signature BPO & Marketing Services",
+    location: "Jhang, Punjab, Pakistan (On-site)",
+    type: "Full-time",
+    bullets: [
+      "Map the existing process before automating it, including who owns it, where the data goes, and how exceptions are handled.",
+      "Build AI workflows that automate repetitive work and connect AI tools to existing business systems.",
+      "Test and maintain workflows, troubleshoot failures, and improve reliability.",
+      "Identify automation opportunities across departments and document how the workflows operate.",
+    ],
+  },
+  harleyStreetMedics: {
+    company: "Harley Street Medics",
+    location: "Remote",
+  },
+  stack: [
+    "Workflow automation", "n8n", "GoHighLevel", "CRM automation", "Meta Graph API",
+    "OpenAI Codex", "HeyGen", "Higgsfield", "DataForSEO", "Google Search Console",
+  ],
+};
 
 // The voice agent's booking flow. Used in the hero and on its case study page.
 const voiceAgentFlow = [
@@ -48,26 +86,18 @@ export const portfolioData = {
   personal: {
     name: "Ali Raza",
     title: "Full-Stack AI Engineer",
-    pitch: "I turn AI prototypes into complete, usable software.",
+    pitch: "AI agents for business workflows.",
     pitchDetail:
-      "Full-stack apps, voice agents, RAG systems, and automation pipelines on n8n, Make.com, and GoHighLevel.",
+      "I build voice agents that qualify leads and book appointments, RAG systems that answer from source documents, and automations that connect them to the tools teams use.",
     location: "Multan, Pakistan",
+    availability: "Open to remote and on-site AI engineering roles",
     email: "aliraza.ai.dev3@gmail.com",
     phone: "+92 324 5892281",
     linkedin: "https://www.linkedin.com/in/aliraza-aiengineer/",
     github: GH,
-    current: {
-      role: "AI Operations Specialist",
-      company: "Signature BPO & Marketing Services",
-      since: "Oct 2026",
-      city: "Jhang",
-      location: "Jhang, Punjab, Pakistan",
-      workplace: "On-site",
-      type: "Full-time",
-      focus: "Automation & AI Workflow Development",
-    },
+    current: aiOperations,
     summary:
-      "Full-Stack AI Engineer and Software Engineering undergraduate building intelligent products across React/TypeScript and Next.js frontends, FastAPI services, PostgreSQL/Redis data layers, LLM and agentic workflows, real-time voice AI agents, and n8n / Make.com / GoHighLevel automation pipelines. Further experience spans document and video RAG (SelfRAG and CRAG patterns), LangGraph agents, LangSmith tracing, Flutter mobile development, NLP, and computer vision, with a focus on turning AI prototypes into complete, usable software systems.",
+      "Full-stack AI engineer and final-year Software Engineering student at The Islamia University of Bahawalpur. I support Signature BPO & Marketing Services and Harley Street Medics in the same AI operations role, while building client projects in real estate, hospitality, and internal operations. My work spans LiveKit voice agents, document and video RAG, n8n and GoHighLevel automation, and full-stack apps with React, FastAPI, PostgreSQL, and Redis.",
   },
 
   proof: [
@@ -97,7 +127,8 @@ export const portfolioData = {
       built: [
         "Architected a client-agnostic snapshot covering the full lead-to-close lifecycle: 14 workflows, 53 custom fields, 41 tags, 3 pipelines, 4 calendars, 6 landing pages, and 32 SMS/email templates.",
         "Built deployment around 30 Custom Values so every asset rebrands from a single configuration table.",
-        "Configured a Conversation AI agent for inbound qualification and calendar booking with defined escalation rules, alongside sub-60-second speed-to-lead, lead scoring, no-show recovery, and 45-day buyer/seller nurture sequences.",
+        "Built a lead intake workflow that sends an SMS and email in under 60 seconds. Conversation AI asks qualifying questions, uses the answers to score the lead, and routes them to booking or a human agent.",
+        "Added appointment no-show recovery and 45-day nurture sequences for buyers and sellers.",
         "Engineered compliance into every workflow: A2P 10DLC-ready consent language, DND checks before every send, and exit conditions on all automated sequences.",
       ],
       stack: ["GoHighLevel", "Conversation AI", "HTML email", "A2P 10DLC"],
@@ -115,6 +146,7 @@ export const portfolioData = {
       ],
       links: [
         { label: "Docs", href: "/docs/ghl-real-estate-snapshot-build-report.pdf", kind: "docs" },
+        { label: "GitHub", href: `${GH}/GHL-Real_Estate_Snapshot`, kind: "code" },
       ],
     },
     {
@@ -126,7 +158,7 @@ export const portfolioData = {
       problem:
         "A hotel has to answer booking calls in the caller's own language, then get each reservation recorded and confirmed.",
       built: [
-        "Built a real-time voice receptionist on LiveKit Agents with Silero VAD, Groq Whisper-large-v3-turbo transcription, a Groq-hosted LLM, and ElevenLabs multilingual TTS, detecting the caller's language and replying in it (Urdu, English, Spanish).",
+        "Used LiveKit Agents to carry real-time audio and Silero VAD to detect when the caller finishes speaking. Groq Whisper transcribes the turn, a Groq-hosted model replies or calls a booking function, and ElevenLabs speaks the reply in Urdu, English, or Spanish.",
         "Implemented LLM function calling for room booking that collects guest name, room type, and phone number, then posts to an n8n webhook with timeout and error handling so the agent recovers gracefully on failure.",
         "Orchestrated n8n workflows that log every reservation to Google Sheets and send instant WhatsApp confirmations through a self-hosted Evolution API, plus a room-availability webhook returning status and pricing to the agent.",
       ],
@@ -144,14 +176,15 @@ export const portfolioData = {
       slug: "ai-workspace-management-platform",
       title: "AI-Powered Workspace Management Platform",
       shortTitle: "Workspace management platform",
+      association: "Freelance project",
       summary:
         "A full-stack collaboration platform for workspaces, teams, projects, tasks, files, and analytics, with Groq-powered insights.",
       problem:
         "Teams need one place for workspaces, projects, tasks, and files, where access depends on each person's role and updates arrive in real time.",
       built: [
         "Designed a full-stack collaboration platform for workspaces, teams, projects, tasks, files, and analytics.",
-        "Developed secure JWT authentication, role-aware authorization, real-time WebSockets, and Groq-powered insights.",
-        "Added Redis caching, Celery background reports, and CSV exports; containerized services with Docker Compose.",
+        "Built JWT authentication and role-aware authorization. Used WebSockets to share task and project changes with teammates in real time.",
+        "Cached dashboard data and repeated queries in Redis. Moved reports, CSV exports, and Groq-powered insights to Celery background jobs and packaged the services with Docker Compose.",
       ],
       stack: ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Celery", "Docker"],
       result:
@@ -175,15 +208,18 @@ export const portfolioData = {
     },
     {
       slug: "ai-chat-assistant",
-      title: "AI Chat Assistant (ChatGPT Clone)",
+      title: "AI Chat Assistant",
       shortTitle: "AI chat assistant",
+      association: "Freelance project",
       summary:
         "A production-style chat assistant with token-by-token streaming and persistent conversations.",
       problem:
-        "A chat demo only feels like a product once replies stream, conversations persist, and the user can stop or regenerate a response.",
+        "A chat interface needs to show replies as they arrive and let users return to earlier conversations.",
       built: [
         "Built a production-style assistant with React/TypeScript, FastAPI, and LangGraph serving Groq-hosted gpt-oss-120b.",
-        "Implemented token-by-token streaming, persistent conversations, stop/regenerate controls, and Markdown rendering.",
+        "Persisted conversation history in PostgreSQL so users can reopen existing threads.",
+        "Implemented token-by-token streaming and stop and regenerate controls that keep partially generated messages from being saved as complete replies.",
+        "Rendered code blocks and lists in Markdown and containerized the app with Docker.",
       ],
       stack: ["React", "TypeScript", "FastAPI", "LangGraph", "PostgreSQL", "Docker"],
       result:
@@ -195,18 +231,19 @@ export const portfolioData = {
     },
     {
       slug: "ai-assistant-content-automation",
-      title: "Intelligent AI Assistant & Content Automation Pipelines",
+      title: "n8n Personal Assistant & Content Automation Pipelines",
       shortTitle: "AI assistant and content automation",
+      association: "Freelance project",
       summary:
         "An n8n personal assistant agent and a content distribution engine that publishes to YouTube and Instagram Reels.",
       problem:
         "Scheduling, email, documents, expense tracking, and social publishing are repetitive tasks spread across separate tools.",
       built: [
-        "Engineered a Personal Assistant Agent within n8n, using Groq and LangChain to automate Google Calendar scheduling, Gmail management, Google Docs generation, and Google Sheets expense tracking.",
-        "Developed a modular content distribution engine polling Google Sheets for state management and auto-publishing media to YouTube and Instagram Reels via the Meta Graph API.",
-        "Implemented asynchronous branching, parallel execution tracks, and web search integration for multi-step agents.",
+        "Built an n8n agent with Groq and LangChain that takes plain-language requests, schedules meetings, reads and drafts Gmail messages, creates Google Docs, and logs expenses in Sheets.",
+        "Built a content distribution pipeline that polls Google Sheets for publishing status and posts to YouTube and Instagram Reels. The Instagram integration uses the Meta Graph API.",
+        "Gave each integration a clear tool description so the agent can select the right app. Added branching, parallel execution, and web search for multi-step requests.",
       ],
-      stack: ["n8n", "Make.com", "Groq", "LangChain", "Google Workspace APIs", "Meta API"],
+      stack: ["n8n", "Make.com", "Groq", "LangChain", "Google Workspace APIs", "Meta Graph API"],
       result:
         "One agent handles Google Calendar, Gmail, Google Docs, and Sheets expense tracking, and a Google Sheets-driven engine auto-publishes media to YouTube and Instagram Reels.",
       links: [{ label: "Code", href: `${GH}/n8n-Personal-Agent`, kind: "code" }],
@@ -215,13 +252,15 @@ export const portfolioData = {
       slug: "rag-chatbots",
       title: "IUB University & YouTube RAG Chatbots",
       shortTitle: "IUB and YouTube RAG chatbots",
+      association: "Associated with The Islamia University of Bahawalpur",
       summary:
         "RAG assistants that answer from official IUB PDFs and YouTube transcripts.",
       problem:
-        "Questions about official university documents and long YouTube videos need answers grounded in the source, not guesses.",
+        "Finding a specific answer can mean searching several university PDFs or scanning a long video transcript.",
       built: [
-        "Built RAG assistants to ingest official IUB PDFs and YouTube transcripts (via yt-dlp), storing vectors in PGVector.",
-        "Orchestrated grounded answer generation with Llama 3.1 via Groq and MMR retrieval behind Streamlit interfaces.",
+        "Ingested official IUB PDFs and YouTube transcripts via yt-dlp. Indexed them in PostgreSQL with Hugging Face embeddings and PGVector.",
+        "Used maximal marginal relevance (MMR) retrieval to select relevant passages from different parts of the source and reduce repeated context.",
+        "Built the retrieval and generation pipeline in LangChain, served Llama 3.1 through Groq, and exposed both assistants through Streamlit.",
       ],
       stack: ["LangChain", "PGVector", "PostgreSQL", "Hugging Face", "Groq", "Streamlit"],
       result:
@@ -232,6 +271,23 @@ export const portfolioData = {
       ],
     },
   ] as CaseStudy[],
+
+  currentProjects: [
+    {
+      title: "Self-RAG with LangGraph",
+      description:
+        "I’m testing how a retrieval agent can check its own answers. The notebooks grade retrieved passages, rewrite weak queries, and check whether the sources support the draft and whether it answers the question.",
+      stack: ["Python", "LangGraph", "Jupyter"],
+      links: [{ label: "View notebooks", href: `${GH}/Self-RAG-Langgraph`, kind: "code" }],
+    },
+    {
+      title: "Corrective RAG with LangGraph",
+      description:
+        "I’m testing what a retrieval system should do when the first results are weak. The notebooks score the retrieved passages, keep the relevant evidence, and try a rewritten query with web search when local sources fall short.",
+      stack: ["Python", "LangChain", "LangGraph", "Tavily", "Jupyter"],
+      links: [{ label: "View notebooks", href: `${GH}/CRAG-Corrective-RAG-Langgraph`, kind: "code" }],
+    },
+  ] satisfies { title: string; description: string; stack: string[]; links: ProjectLink[] }[],
 
   moreProjects: [
     {
@@ -278,58 +334,72 @@ export const portfolioData = {
     ],
   },
 
-  // Groups and items exactly as on the CV.
   skills: [
     {
-      group: "Full-Stack & Platform Engineering",
-      items: ["Python", "FastAPI", "React", "Next.js", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "Flutter", "Dart", "REST APIs", "WebSockets", "JWT/OAuth2", "Role-aware authorization", "Pydantic"],
+      group: "Full-stack engineering",
+      items: ["Python", "FastAPI", "React", "Next.js", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "Flutter", "Dart", "API development", "REST APIs", "WebSockets", "JWT/OAuth2", "Role-aware authorization", "Object-oriented programming (OOP)", "Pydantic"],
     },
     {
-      group: "Generative AI & LLMs",
-      items: ["RAG pipelines", "Self-RAG", "CRAG", "Agentic systems", "Prompt engineering", "Function calling", "Embeddings", "Semantic search", "MMR retrieval", "LangChain", "LangGraph", "LangSmith", "ReAct", "Groq API", "Anthropic and OpenAI models", "Hugging Face", "Llama models"],
+      group: "AI agents & large language models",
+      items: ["Artificial intelligence (AI)", "Generative AI", "Large language models (LLMs)", "AI agents", "Agentic AI development", "Prompt engineering", "Function calling", "Chatbot development", "LangChain", "LangGraph", "LangSmith", "ReAct", "Groq API", "Anthropic and OpenAI models", "Llama models"],
     },
     {
-      group: "Voice AI",
-      items: ["LiveKit Agents", "Silero VAD", "Whisper speech-to-text (Groq)", "ElevenLabs multilingual TTS", "Real-time conversational agents", "Multilingual language mirroring"],
+      group: "Voice & conversational AI",
+      items: ["Conversational AI", "LiveKit Agents", "Silero VAD", "Whisper speech-to-text (Groq)", "ElevenLabs multilingual TTS", "Real-time voice agents", "Multilingual language mirroring"],
     },
     {
-      group: "Data, Persistence & Background Processing",
-      items: ["PostgreSQL", "PGVector", "Redis", "Celery", "Tortoise ORM", "Aerich", "SQLAlchemy", "SQLite"],
+      group: "RAG & vector search",
+      items: ["Retrieval-augmented generation (RAG)", "Self-RAG", "CRAG", "Embeddings", "Semantic search", "MMR retrieval", "Reranking", "Vector databases", "PGVector", "FAISS", "Pinecone", "Hugging Face"],
     },
     {
-      group: "Machine Learning, NLP & Vision",
-      items: ["Scikit-learn", "TensorFlow", "PyTorch", "Pandas", "NumPy", "TF-IDF", "Sentiment analysis", "Classification", "Clustering", "SVM", "Random Forest", "Decision Trees", "K-Means", "Naive Bayes", "Regression", "CNNs", "LSTMs", "Transfer learning", "ResNet50"],
+      group: "Data & background processing",
+      items: ["SQL", "PostgreSQL", "Redis", "Celery", "Tortoise ORM", "Aerich", "SQLAlchemy", "SQLite"],
     },
     {
-      group: "Workflow Automation & Deployment",
-      items: ["n8n", "Make.com", "GoHighLevel (CRM architecture, funnels, workflows, Conversation AI, A2P 10DLC compliance)", "Evolution API (WhatsApp)", "Docker Compose", "Vercel", "Streamlit", "Git", "GitHub", "Jupyter Notebook", "Google Colab", "Kaggle", "OpenAPI/Swagger"],
+      group: "Machine learning, NLP & vision",
+      items: ["Machine learning", "Deep learning", "Natural language processing (NLP)", "Scikit-learn", "TensorFlow", "PyTorch", "Pandas", "NumPy", "TF-IDF", "Sentiment analysis", "Classification", "Clustering", "SVM", "Random Forest", "Decision Trees", "K-Means", "Naive Bayes", "Regression", "Logistic regression", "Convolutional neural networks (CNNs)", "LSTMs", "Transfer learning", "ResNet50"],
+    },
+    {
+      group: "Workflow automation & CRM",
+      items: ["Workflow automation", "n8n", "Make.com", "GoHighLevel", "Customer relationship management (CRM)", "CRM automation", "Marketing automation", "Funnels", "A2P 10DLC", "Evolution API (WhatsApp)", "Google Workspace APIs"],
+    },
+    {
+      group: "Content automation, video & SEO",
+      items: ["Social media automation", "Meta Graph API", "DataForSEO", "Google Search Console", "HeyGen", "Higgsfield", "Scriptwriting", "Video production", "Visual effects"],
+    },
+    {
+      group: "Development & deployment tools",
+      items: ["Docker", "Docker Compose", "Vercel", "OpenAI Codex", "Git", "GitHub", "Streamlit", "Jupyter Notebook", "Google Colab", "Kaggle", "OpenAPI/Swagger"],
     },
   ],
 
   // Roles and dates as listed on LinkedIn (linkedin.com/in/aliraza-aiengineer), newest first.
   experience: [
     {
-      role: "AI Operations Specialist",
-      focus: "Automation & AI Workflow Development",
-      company: "Signature BPO & Marketing Services",
-      type: "Full-time",
-      period: "Oct 2026 - Present",
-      location: "Jhang, Punjab, Pakistan (On-site)",
+      ...aiOperations.signatureBpo,
+      role: aiOperations.role,
+      focus: aiOperations.focus,
+      period: `${aiOperations.since} - Present`,
+      current: true,
+      stack: aiOperations.stack,
+    },
+    {
+      ...aiOperations.harleyStreetMedics,
+      role: aiOperations.role,
+      focus: aiOperations.focus,
+      period: `${aiOperations.since} - Present`,
       current: true,
       bullets: [
-        "Develop and implement AI-powered automation workflows to improve operational efficiency.",
-        "Integrate AI tools and applications with existing business systems and platforms.",
-        "Automate repetitive manual tasks and streamline business processes.",
-        "Design, test, maintain, and continuously optimize automated workflows, and troubleshoot issues for reliable performance.",
-        "Identify opportunities for AI solutions across departments and maintain technical documentation.",
+        "Support Harley Street Medics remotely as part of the same AI operations role at Signature BPO & Marketing Services.",
+        "Design, test, and maintain AI workflows that automate repetitive tasks and integrate with existing business systems.",
+        "Monitor workflow performance, troubleshoot failures, and document workflows with attention to business data accuracy and security.",
       ],
-      stack: ["Workflow Automation", "n8n"],
+      stack: aiOperations.stack,
     },
     {
       role: "Full-Stack AI Engineer",
-      focus: "Freelance",
-      company: "Self-employed",
-      type: "Freelance",
+      company: "Freelance",
+      type: "Self-employed",
       period: "Jan 2025 - Present",
       location: "Multan, Punjab, Pakistan (Remote)",
       current: true,
@@ -339,6 +409,7 @@ export const portfolioData = {
         "Built a multilingual hotel receptionist voice agent that answers inbound calls, books rooms, and confirms over WhatsApp in Urdu, English, and Spanish.",
         "Engineered sub-60-second speed-to-lead automation with a Conversation AI qualifier, lead scoring, human escalation rules, no-show recovery, and 45-day nurture sequences.",
         "Shipped an AI-powered workspace platform (FastAPI, React, PostgreSQL, Redis, Celery) with JWT auth, role-aware authorization, real-time WebSockets, and Groq-powered insights, containerized with Docker Compose.",
+        "Built A2P 10DLC messaging safeguards into GoHighLevel workflows, including consent language, do-not-disturb checks before each send, and exit conditions for every sequence.",
       ],
       stack: ["Python", "FastAPI", "React", "LangGraph", "LiveKit", "n8n", "GoHighLevel", "PostgreSQL", "Redis", "Docker"],
     },
@@ -353,6 +424,7 @@ export const portfolioData = {
       bullets: [
         "Built an end-to-end IMDB sentiment analysis system using TF-IDF features and linear classifiers, served through a Streamlit interface.",
         "Developed reproducible ML workflows for NLP, classification, and clustering tasks, with structured preprocessing and prediction pipelines.",
+        "Benchmarked simple baselines against larger models and shipped the simplest approach that met the accuracy target.",
         "Completed the six-week AI & Machine Learning program with a Best Award certificate for exceptional performance.",
       ],
       stack: ["Python", "scikit-learn", "NLP", "Pandas", "Streamlit"],
@@ -368,14 +440,15 @@ export const portfolioData = {
       bullets: [
         "Built a heart-disease prediction model with logistic regression over structured clinical features, with full preprocessing and performance analysis.",
         "Trained CNN models for agricultural image recognition and LSTM models for speech-emotion recognition.",
+        "Compared model families across the three projects using structured preprocessing and evaluation.",
         "Received a Letter of Recommendation and a Certificate of Completion.",
       ],
       stack: ["Python", "TensorFlow", "Deep Learning", "Computer Vision", "Pandas"],
     },
-  ],
+  ] as Experience[],
 
   education: [
-    { degree: "BS Software Engineering", institution: "The Islamia University of Bahawalpur", period: "2023-2027" },
+    { degree: "BS Software Engineering", institution: "The Islamia University of Bahawalpur", period: "Sep 2023 - Oct 2027 (expected)" },
     { degree: "FSc Pre-Engineering", institution: "KIPS College", period: "2021-2023" },
   ],
 
@@ -385,6 +458,18 @@ export const portfolioData = {
   ],
 
   certifications: [
+    {
+      title: "One Million Prompters - Prompt Engineering",
+      detail: "Dubai Future Foundation and Dubai Centre for Artificial Intelligence.",
+    },
+    {
+      title: "AI & Machine Learning Virtual Internship (Best Award)",
+      detail: "DevelopersHub Corporation, issued May 2025.",
+    },
+    {
+      title: "Machine Learning Virtual Internship",
+      detail: "CodeAlpha, issued May 2025.",
+    },
     {
       title: "Automation & CRM",
       detail:
@@ -398,10 +483,6 @@ export const portfolioData = {
       title: "ML/DL & Backend Engineering",
       detail:
         "Completed Hope to Skill and Siddhardhan ML/DL tracks, plus FastAPI, Tortoise ORM, JWT, PostgreSQL, Redis, Celery, and Docker training.",
-    },
-    {
-      title: "One Million Prompters",
-      detail: "Dubai Future Foundation and Dubai Centre for Artificial Intelligence.",
     },
   ],
 };

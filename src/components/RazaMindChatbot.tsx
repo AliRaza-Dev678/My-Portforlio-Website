@@ -82,7 +82,7 @@ export function RazaMindChatbot() {
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                   <Bot className="w-6 h-6" />
                 </div>
-                <p className="text-sm">I&apos;m RazaMind. I answer from Ali&apos;s CV and projects.</p>
+                <p className="text-sm">I&apos;m RazaMind. Ask me about Ali&apos;s experience, skills, or projects.</p>
                 <div className="flex flex-col gap-2">
                   {["How does the hotel voice agent work?", "What is in the GoHighLevel snapshot?", "Is Ali available for hire?"].map((q) => (
                     <button

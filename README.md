@@ -2,7 +2,7 @@
   <br />
   <h1>🚀 Ali Raza | Full-Stack AI Engineer Portfolio</h1>
   <p>
-    Portfolio of Ali Raza, Full-Stack AI Engineer: case studies, Calendly booking, and the RazaMind assistant. Built with Next.js, Tailwind CSS, and the Vercel AI SDK. All content lives in `src/data/portfolio.ts` and mirrors the CV.
+    Portfolio of Ali Raza, Full-Stack AI Engineer: case studies, Calendly booking, and the RazaMind assistant. Built with Next.js, Tailwind CSS, and the Vercel AI SDK. The site and RazaMind share content from `src/data/portfolio.ts`.
   </p>
   <br />
 </div>
@@ -63,8 +63,8 @@ Make sure you have Node.js (v18+) installed.
 
 ## 📬 Contact
 
-- **Email:** Alirazamuneer111@gmail.com
-- **LinkedIn:** [Ali Raza](https://www.linkedin.com/in/ali-raza-625890250)
+- **Email:** aliraza.ai.dev3@gmail.com
+- **LinkedIn:** [Ali Raza](https://www.linkedin.com/in/aliraza-aiengineer/)
 - **GitHub:** [AliRaza-Dev678](https://github.com/AliRaza-Dev678)
 
 <div align="center">

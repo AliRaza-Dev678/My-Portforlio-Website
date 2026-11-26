@@ -66,6 +66,7 @@ export default function CaseStudyPage({ params }: Props) {
               {study.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">{study.summary}</p>
+            {study.association && <p className="mt-3 text-sm text-white/75">{study.association}</p>}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <BookCallButton section={`case-${study.slug}-top`} size="lg" variant="inverse" />
               <ul className="flex flex-wrap gap-2">
